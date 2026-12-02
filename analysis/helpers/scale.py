@@ -219,6 +219,16 @@ def _run_docetl_map(  # pragma: no cover - requires the docetl extra + a live ke
         PipelineStep,
     )
 
+    class _ValidatedMapOp(MapOp):
+        # DocETL's Python API dumps the ``validate`` field under its attribute
+        # name ``validation_rules``, but the map runner reads ``validate``.
+        # Restore the key so the validation rule below takes effect.
+        def model_dump(self, **kwargs):
+            dumped = super().model_dump(**kwargs)
+            if "validation_rules" in dumped:
+                dumped["validate"] = dumped.pop("validation_rules")
+            return dumped
+
     store = {trace["trace_id"]: trace for trace in load_store_traces()}
     rows = [
         {"trace_id": tid, "content": _trace_text(tid, store)} for tid in trace_ids
@@ -228,7 +238,7 @@ def _run_docetl_map(  # pragma: no cover - requires the docetl extra + a live ke
     out_path = tmpdir / "out.json"
     in_path.write_text(json.dumps(rows), encoding="utf-8")
 
-    map_op = MapOp(
+    map_op = _ValidatedMapOp(
         name="classify_failure_mode",
         type="map",
         model=_litellm_model_id(model),
@@ -246,6 +256,11 @@ def _run_docetl_map(  # pragma: no cover - requires the docetl extra + a live ke
                 "result": "string",
             }
         },
+        # Re-ask only when the structured output carries no Pass/Fail verdict
+        # (e.g. a critique quoting tool-call JSON truncates and DocETL fills
+        # the missing field with "Not found"). Well-formed verdicts are kept.
+        validate=["output['result'] in ['Pass', 'Fail']"],
+        num_retries_on_validate_failure=2,
     )
     pipeline = Pipeline(
         name="cartwheel_judge_batch",

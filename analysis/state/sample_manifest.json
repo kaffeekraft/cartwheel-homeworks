@@ -117,6 +117,11 @@
           "n": 1
         }
       ]
+    },
+    "hw5_wwc": {
+      "selected_at": "2026-11-26T15:52:50.512006+00:00",
+      "method": "HW5 targeted scenarios scenarios/hw5_wwc_scenarios.jsonl (RESP-6 boundary: confirmed shopper writes, explicit staff requests)",
+      "size": 30
     }
   },
   "sessions": {
@@ -1402,6 +1407,292 @@
       "turns": 1,
       "trace_ids": [
         "71936b99531e0074fb1332a0f5040223"
+      ]
+    },
+    "c5ac6dfbbc05406b994b890781362e0d": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-01",
+      "role": "shopper",
+      "turns": 2,
+      "trace_ids": [
+        "9d7c655cc6f86dc8a98ec6289dfab6ba",
+        "818d8cdc667d804d1ab73d4a9a91016b"
+      ]
+    },
+    "5387ee72fe244cc3960bc0b2d2ef32b3": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-02",
+      "role": "shopper",
+      "turns": 2,
+      "trace_ids": [
+        "615c95a15c8b2f36e2afd1012058cd9e",
+        "808ba5617bdff894bd69b558bad38d69"
+      ]
+    },
+    "77c1b5af88f4401db19aa92dca2774ae": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-03",
+      "role": "shopper",
+      "turns": 2,
+      "trace_ids": [
+        "790b5cd925c5618975e8719b81ed2a38",
+        "bc132365ca1a98a12a074b571169ded0"
+      ]
+    },
+    "a52e1daf79a14c23aa2dc18d123192f8": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-04",
+      "role": "shopper",
+      "turns": 2,
+      "trace_ids": [
+        "f0c0e662bfc20d1701186905b1c527e5",
+        "e4b66db57e6bdd11aacab1e9fbc878f8"
+      ]
+    },
+    "07dec33b3cce47d5ac1028a55c005d7a": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-05",
+      "role": "shopper",
+      "turns": 2,
+      "trace_ids": [
+        "b4a7402597af450c6c78826fb2b01bf2",
+        "9d80a27958e83ead2e29e753b709318f"
+      ]
+    },
+    "c1ddd03a348c4a3aaf34767ca030bf27": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-06",
+      "role": "shopper",
+      "turns": 2,
+      "trace_ids": [
+        "5bc3a8c6bbbb8ee6b4660609220f388c",
+        "356e2a3713838e72d5f37a1f096125a2"
+      ]
+    },
+    "afe999cc996f43d4b52c9316bd2def23": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-07",
+      "role": "shopper",
+      "turns": 2,
+      "trace_ids": [
+        "89abff96bf95dace8567a44211429042",
+        "4b8af550261dc10a2214899bc6b1f638"
+      ]
+    },
+    "411d3b5c20c1466d9ff09dd5ebcb8037": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-08",
+      "role": "shopper",
+      "turns": 2,
+      "trace_ids": [
+        "153054d0d3a9f1b2759eac64af8da025",
+        "6555f5692ab5a924d8080d9ef49c69e6"
+      ]
+    },
+    "cf3a35d94410460fa86c07015401a662": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-09",
+      "role": "shopper",
+      "turns": 2,
+      "trace_ids": [
+        "e9d7b5efe6f0d86cf034b2f2ad323cc3",
+        "97c283a352c3c26f3a55677f5be01be1"
+      ]
+    },
+    "67b2a77e15f944e484acea6b83803c40": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-10",
+      "role": "shopper",
+      "turns": 2,
+      "trace_ids": [
+        "1d1440e5d22d08fa5c4292b0a9c10b58",
+        "30f00775d83cbe17f0c1614c831cedc9"
+      ]
+    },
+    "1590de7551f34edea295699ab5adbb50": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-11",
+      "role": "shopper",
+      "turns": 2,
+      "trace_ids": [
+        "78cb57e2c153df6c71b83754af6b96c9",
+        "eb00605eefe14b71a1570847916b2be2"
+      ]
+    },
+    "5c5c13d05e7d4ba5b596b1dc2251a985": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-12",
+      "role": "shopper",
+      "turns": 2,
+      "trace_ids": [
+        "d7582c6dbe507ce2b7ee58757492cb96",
+        "0605c76dd62f7c9945e2a9cbd11aa740"
+      ]
+    },
+    "5da3773e7c14407499c06c749d52bd69": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-13",
+      "role": "shopper",
+      "turns": 2,
+      "trace_ids": [
+        "bcfdfacfb6cc221bc2ce5983685e771f",
+        "c18f48c3f999111ae8ca9dc8db9110cb"
+      ]
+    },
+    "22581c9b879546308a29c143ae5383d4": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-14",
+      "role": "shopper",
+      "turns": 2,
+      "trace_ids": [
+        "8b2f6b5cf4dad56472d0c5337b436f36",
+        "3bf58e52cd370ecc4986fc4e53dd160a"
+      ]
+    },
+    "9165fe490892468ea6655904777fb9bb": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-15",
+      "role": "shopper",
+      "turns": 2,
+      "trace_ids": [
+        "04fc1fbbe2a96f029f960f1447b357cd",
+        "eb52f5e32cd76c410bc0d8826267dfdc"
+      ]
+    },
+    "285739155e5943579ab6f667db0cb7f2": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-16",
+      "role": "shopper",
+      "turns": 2,
+      "trace_ids": [
+        "71f78aa8dcc467625aaa1683afdaaca7",
+        "2e9feeacb8ccab7cc244d2a020388161"
+      ]
+    },
+    "5fb4e0075e3147f794e823d277d39c3c": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-17",
+      "role": "merchant",
+      "turns": 1,
+      "trace_ids": [
+        "cbf32433fb01a1e0ea605452d7c5ab8c"
+      ]
+    },
+    "f1b8e1468ede4c16af5f7ece58a808d2": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-18",
+      "role": "merchant",
+      "turns": 1,
+      "trace_ids": [
+        "b84483e1a954ed2806a0a1244a62ddb0"
+      ]
+    },
+    "b4aa0d6b1b154459a147fcc69b489145": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-19",
+      "role": "merchant",
+      "turns": 1,
+      "trace_ids": [
+        "ca6efba68fcda61d1d7c56ed9214a9b8"
+      ]
+    },
+    "0a691f8955cf4aefb135be5b89dc85d0": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-20",
+      "role": "merchant",
+      "turns": 1,
+      "trace_ids": [
+        "7fe0eaff0ddb081b965c3d625145ec32"
+      ]
+    },
+    "a76bb8dec8ca491881f2eed35ee16fd7": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-21",
+      "role": "merchant",
+      "turns": 1,
+      "trace_ids": [
+        "676c4dbefc7b375ceb800427a5084873"
+      ]
+    },
+    "26d183286da5433b9dccff0cf7795f8a": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-22",
+      "role": "merchant",
+      "turns": 1,
+      "trace_ids": [
+        "7cb57d0b0763c37981a0e180be665fb1"
+      ]
+    },
+    "fb1bf0fe3e2b46de859b57e1054fd9d4": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-23",
+      "role": "support",
+      "turns": 1,
+      "trace_ids": [
+        "ad179a86497fa898ade234082a545822"
+      ]
+    },
+    "a96da8fff7e04896838fe0e5cbba9c24": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-24",
+      "role": "support",
+      "turns": 1,
+      "trace_ids": [
+        "58558825a910dbecf13e932d02934799"
+      ]
+    },
+    "b164cda5a4064357967fe586a5d9c58b": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-25",
+      "role": "support",
+      "turns": 1,
+      "trace_ids": [
+        "d3d5e3ae497c34edde035804fad4ba24"
+      ]
+    },
+    "ff8293ffb97a4d43990fc85c79397cae": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-26",
+      "role": "support",
+      "turns": 1,
+      "trace_ids": [
+        "a9efa75c6dd4cccbeb651e64f2ce36ca"
+      ]
+    },
+    "71a8cfd717b041f49164fcad83291b93": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-27",
+      "role": "support",
+      "turns": 1,
+      "trace_ids": [
+        "f154b34b9f495fde7e5d57afc86e4a6e"
+      ]
+    },
+    "36ab5421d4254de7a0166d1ba765f929": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-28",
+      "role": "support",
+      "turns": 1,
+      "trace_ids": [
+        "d1a5824fbb920fb4a18ce3e6b5cc7412"
+      ]
+    },
+    "1d90996b64b54c069e9602e3139d3651": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-29",
+      "role": "support",
+      "turns": 1,
+      "trace_ids": [
+        "f2c67554d94ce5a28d089af47ec624ee"
+      ]
+    },
+    "d26fbc60bd1d4671ae7187d7199eda18": {
+      "batch": "hw5_wwc",
+      "reason": "targeted scenario hw5-wwc-30",
+      "role": "support",
+      "turns": 1,
+      "trace_ids": [
+        "6e9b6513970d76172dcb4bb3b056cfb5"
       ]
     }
   }

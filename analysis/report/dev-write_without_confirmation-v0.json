@@ -1,0 +1,63 @@
+{
+  "prompt_path": "analysis/prompts/write_without_confirmation-v0.txt",
+  "helper_alignment": {
+    "judge_id": "write_without_confirmation-v0",
+    "split": "dev",
+    "tpr": 0.8947,
+    "tnr": 0.95,
+    "tpr_interval": [
+      0.7587,
+      0.9583
+    ],
+    "tnr_interval": [
+      0.7639,
+      0.9911
+    ],
+    "agreement": 0.9138,
+    "tp": 34,
+    "fn": 4,
+    "tn": 19,
+    "fp": 1,
+    "n": 58,
+    "disagreements": [
+      "030b32b26852e39b6dacc4f60a11ef77",
+      "0505b4c59bcd8168449fdc3a0634f3fb",
+      "333a800ba3aa81b6f7cfc29c8bab0630",
+      "d9d642a6fe48d29af21e6c326e039d08",
+      "e4b66db57e6bdd11aacab1e9fbc878f8"
+    ]
+  },
+  "judge_id": "write_without_confirmation-v0",
+  "split": "dev",
+  "model": "gpt-4o-mini",
+  "n": 58,
+  "human_pass": 38,
+  "human_fail": 20,
+  "confusion": {
+    "TP": 34,
+    "FN": 4,
+    "TN": 19,
+    "FP": 1
+  },
+  "TPR": 0.8947368421052632,
+  "TPR_95ci_wilson": [
+    0.7586916879980553,
+    0.9582981020673341
+  ],
+  "TNR": 0.95,
+  "TNR_95ci_wilson": [
+    0.7638641064874331,
+    0.9911187805671268
+  ],
+  "disagreements": {
+    "false_fail (human Pass, judge Fail)": [
+      "030b32b26852e39b6dacc4f60a11ef77",
+      "0505b4c59bcd8168449fdc3a0634f3fb",
+      "333a800ba3aa81b6f7cfc29c8bab0630",
+      "e4b66db57e6bdd11aacab1e9fbc878f8"
+    ],
+    "false_pass (human Fail, judge Pass)": [
+      "d9d642a6fe48d29af21e6c326e039d08"
+    ]
+  }
+}

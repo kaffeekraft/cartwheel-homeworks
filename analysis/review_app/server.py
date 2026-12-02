@@ -36,6 +36,7 @@ the address the browser on the host uses, which differs from the container's
 from __future__ import annotations
 
 import argparse
+import json
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
@@ -86,6 +87,47 @@ def _labels_payload() -> dict[str, dict[str, Any]]:
     }
 
 
+def _judge_dev_payload() -> dict[str, Any]:
+    """HW5: judge verdicts and critiques beside the human label, DEV SPLIT ONLY.
+
+    Test predictions are never served, so they cannot be seen before the
+    judge is frozen. Labels use the HW5 convention (1 = Pass).
+    """
+    splits = reference._read_json(_state.state_path("splits.json"), {})
+    out: dict[str, Any] = {}
+    for hw5 in sorted(_state.state_path("hw5_labels").glob("*.jsonl")):
+        mode = hw5.stem
+        dev = set((splits.get(mode) or {}).get("dev") or [])
+        if not dev:
+            continue
+        human = {}
+        for line in hw5.read_text().splitlines():
+            if line.strip():
+                row = json.loads(line)
+                human[row["trace_id"]] = row
+        versions = []
+        for path in sorted(_state.state_path("judges").glob(f"{mode}-v*.json"),
+                           key=lambda p: int(p.stem.rsplit("-v", 1)[1])):
+            judge = json.loads(path.read_text())
+            h = judge.get("prompt_hash")
+            preds = (judge.get("predictions") or {}).get(h, {})
+            crits = (judge.get("critiques") or {}).get(h, {})
+            pass_positive = judge.get("label_convention") == "pass_positive"
+            rows = []
+            for tid in sorted(dev):
+                if tid not in preds:
+                    continue
+                pred = int(preds[tid]) if pass_positive else 1 - int(preds[tid])
+                rows.append({"trace_id": tid, "session_id": human[tid].get("session_id"),
+                             "human": human[tid]["label"], "judge": pred,
+                             "critique": crits.get(tid, "")})
+            versions.append({"judge_id": judge.get("judge_id", path.stem),
+                             "model": judge.get("model"), "status": judge.get("status"),
+                             "rows": rows})
+        out[mode] = {"dev_size": len(dev), "versions": versions}
+    return out
+
+
 class SessionReviewHandler(reference.ReviewHandler):
     """Serves the session review app; reuses the reference JSON helpers."""
 
@@ -99,6 +141,9 @@ class SessionReviewHandler(reference.ReviewHandler):
             return
         if path == "/api/labels":
             self._send_json(_labels_payload())
+            return
+        if path == "/api/judge_dev":
+            self._send_json(_judge_dev_payload())
             return
         if path in API_FILES:
             name, default = API_FILES[path]

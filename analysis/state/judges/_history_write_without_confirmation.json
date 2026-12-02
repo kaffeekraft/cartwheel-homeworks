@@ -1,0 +1,12 @@
+{
+  "versions": [
+    {
+      "judge_id": "write_without_confirmation-v0",
+      "prompt_hash": "68c37d413a1e"
+    },
+    {
+      "judge_id": "write_without_confirmation-v1",
+      "prompt_hash": "df4b6db0dc16"
+    }
+  ]
+}
