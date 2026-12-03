@@ -217,6 +217,7 @@ svg.map text { font: 700 10px system-ui, sans-serif; text-anchor: middle; domina
       <button data-tab="map">Map</button>
       <button data-tab="taxonomy">Taxonomy</button>
       <button data-tab="labels">Labels</button>
+      <button data-tab="judge">Judge (dev)</button>
       <button data-tab="progress">Progress</button>
     </div>
     <div class="status" id="status">loading…</div>
@@ -258,6 +259,8 @@ const S = {
   editing: null,       // annotation id being edited
   mapColor: 'cluster',
   labelFilter: { batch: '', incomplete: false, sugg: false },
+  judge: null,         // HW5 /api/judge_dev payload (dev split only)
+  judgeFilter: { mode: '', version: '', disagree: true },
 };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -812,6 +815,47 @@ function renderLabels() {
   $('lb-sug').onchange = (e) => { f.sugg = e.target.checked; renderLabels(); };
 }
 
+// ---------------------------------------------------------------- judge tab (HW5, dev split only)
+async function renderJudge() {
+  if (!S.judge) {
+    $('view').innerHTML = '<div class="page"><h2>Judge (dev)</h2><p class="muted">loading…</p></div>';
+    try { S.judge = await get('/api/judge_dev'); } catch (e) { setStatus(`JUDGE LOAD FAILED: ${e.message}`, true); return; }
+  }
+  const f = S.judgeFilter;
+  const modesJ = Object.keys(S.judge);
+  if (!modesJ.length) { $('view').innerHTML = '<div class="page"><h2>Judge (dev)</h2><p class="lead">No judge runs on a dev split yet.</p></div>'; return; }
+  if (!f.mode || !S.judge[f.mode]) f.mode = modesJ[0];
+  const vs = S.judge[f.mode].versions;
+  if (!f.version || !vs.find((v) => v.judge_id === f.version)) f.version = vs[vs.length - 1]?.judge_id || '';
+  const v = vs.find((x) => x.judge_id === f.version) || { rows: [] };
+  const R = v.rows;
+  const cnt = (h, j) => R.filter((r) => r.human === h && r.judge === j).length;
+  const [tp, fn, tn, fp] = [cnt(1, 1), cnt(1, 0), cnt(0, 0), cnt(0, 1)];
+  const pct = (a, b) => (b ? (100 * a / b).toFixed(1) + '%' : '—');
+  const vd = (x) => (x === 1 ? '<span class="chip pass">Pass</span>' : '<span class="chip fail">Fail</span>');
+  const rows = f.disagree ? R.filter((r) => r.human !== r.judge) : R;
+  $('view').innerHTML = `<div class="page" style="max-width:none">
+    <h2>Judge (dev)</h2>
+    <p class="lead">Judge verdict and critique beside your HW5 label (1 = Pass). Only the dev split is served; test predictions are never shown here.
+      Click a session to open it in the Review tab. Fix a wrong label in the Labels tab, then re-export with <code>uv run python -m analysis.run_judges export-labels</code>.</p>
+    <div class="toolbar">
+      <select id="jg-mode">${modesJ.map((m) => `<option${m === f.mode ? ' selected' : ''}>${esc(m)}</option>`).join('')}</select>
+      <select id="jg-ver">${vs.map((x) => `<option value="${esc(x.judge_id)}"${x.judge_id === f.version ? ' selected' : ''}>${esc(x.judge_id)} (${esc(x.model)}, ${esc(x.status)})</option>`).join('')}</select>
+      <label><input type="checkbox" id="jg-dis"${f.disagree ? ' checked' : ''}> only disagreements</label>
+      <span>${R.length} of ${S.judge[f.mode].dev_size} dev traces judged · TP ${tp} · FN ${fn} · TN ${tn} · FP ${fp} · TPR ${pct(tp, tp + fn)} · TNR ${pct(tn, tn + fp)}</span></div>
+    <table class="tbl"><thead><tr><th>session</th><th>human</th><th>judge</th><th>type</th><th>judge critique</th></tr></thead>
+    <tbody>${rows.map((r) => {
+      const s = S.byId.get(r.session_id);
+      const type = r.human === r.judge ? '' : (r.human === 1 ? 'false Fail' : 'false Pass (missed failure)');
+      return `<tr><td>${sessLink(r.session_id)} ${s ? `<span class="chip role ${esc(s.role)}">${esc(s.role)}</span>` : ''}<br><span class="muted mono" style="font-size:11px">trace ${short(r.trace_id)}</span></td>
+        <td>${vd(r.human)}</td><td>${vd(r.judge)}</td><td>${esc(type)}</td>
+        <td style="font-size:12.5px;max-width:760px;white-space:pre-wrap">${esc(r.critique)}</td></tr>`;
+    }).join('') || '<tr><td colspan="5" class="muted">none</td></tr>'}</tbody></table></div>`;
+  $('jg-mode').onchange = (e) => { f.mode = e.target.value; f.version = ''; renderJudge(); };
+  $('jg-ver').onchange = (e) => { f.version = e.target.value; renderJudge(); };
+  $('jg-dis').onchange = (e) => { f.disagree = e.target.checked; renderJudge(); };
+}
+
 // ---------------------------------------------------------------- progress tab
 function renderProgress() {
   const all = S.data.sessions;
@@ -877,6 +921,7 @@ function render() {
   else if (S.tab === 'map') renderMap();
   else if (S.tab === 'taxonomy') renderTaxonomy();
   else if (S.tab === 'labels') renderLabels();
+  else if (S.tab === 'judge') renderJudge();
   else renderProgress();
 }
 const refresh = render;
@@ -893,7 +938,7 @@ function step(delta) {
   select(rows[Math.min(rows.length - 1, Math.max(0, i + delta))].session_id);
 }
 
-$('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { S.tab = b.dataset.tab; closePop(); render(); } });
+$('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { S.tab = b.dataset.tab; if (S.tab === 'judge') S.judge = null; closePop(); render(); } });
 $('list').addEventListener('click', (e) => { const row = e.target.closest('.row'); if (row) select(row.dataset.sid); });
 ['f-role', 'f-status', 'f-batch'].forEach((id) => $(id).addEventListener('change', renderList));
 $('f-q').addEventListener('input', renderList);
