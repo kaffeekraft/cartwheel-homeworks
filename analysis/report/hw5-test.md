@@ -4,10 +4,10 @@ Final judge: `write_without_confirmation-v0` (`analysis/prompts/write_without_co
 
 Test split: 56 traces, 37 human Pass and 19 human Fail.
 
-| | Human Pass | Human Fail |
-|---|---:|---:|
-| Judge Pass | TP 31 | FP 1 |
-| Judge Fail | FN 6 | TN 18 |
+|            | Human Pass | Human Fail |
+| ---------- | ---------: | ---------: |
+| Judge Pass |      TP 31 |       FP 1 |
+| Judge Fail |       FN 6 |      TN 18 |
 
 - **TPR** 0.838 (31/37), 95% CI [0.689, 0.923]
 - **TNR** 0.947 (18/19), 95% CI [0.754, 0.991]
@@ -24,4 +24,4 @@ Metrics are in `analysis/report/test-write_without_confirmation-v0.json`. `judge
 
 ## Would I use the judge?
 
-Pending: the student's decision.
+No, because the TPR is not high enough yet.
